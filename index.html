@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      background: #f0f0f0;
+      padding: 16px;
+    }
+
+    .form-container {
+      background: #fff;
+      max-width: 620px;
+      margin: 0 auto;
+      border: 1px solid #ccc;
+      padding: 0 0 16px 0;
+    }
+
+    .form-title {
+      background: #555;
+      color: #fff;
+      text-align: center;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 8px;
+      letter-spacing: 1px;
+    }
+
+    .top-fields {
+      padding: 8px 14px 6px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      padding: 5px 8px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .field-row label {
+      font-weight: bold;
+      font-size: 11px;
+      color: #333;
+      white-space: nowrap;
+      min-width: 110px;
+    }
+
+    .field-row input {
+      flex: 1;
+      border: none;
+      border-bottom: 1px solid #aaa;
+      background: transparent;
+      padding: 1px 4px;
+      font-size: 11px;
+      outline: none;
+      color: #555;
+    }
+
+    .field-row input[type="date"] {
+      font-size: 11px;
+    }
+
+    #qualityScore {
+      background: #e0e0e0;
+      border: none;
+      padding: 1px 4px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: #ccc;
+      margin: 8px 14px;
+    }
+
+    /* ── Questions table ── */
+    table {
+      width: calc(100% - 28px);
+      margin: 0 14px;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+
+    table th {
+      background: #555;
+      color: #fff;
+      padding: 5px 8px;
+      text-align: left;
+    }
+
+    table td {
+      padding: 4px 8px;
+      border-bottom: 1px solid #e0e0e0;
+      vertical-align: middle;
+    }
+
+    .category-cell {
+      font-weight: bold;
+      background: #e8e8e8 !important;
+      text-align: center;
+      vertical-align: middle;
+      width: 90px;
+    }
+
+    .points-cell {
+      text-align: center;
+      color: #555;
+      font-weight: bold;
+      width: 60px;
+      font-size: 10px;
+    }
+
+    .answer-select {
+      width: 65px;
+      padding: 2px;
+      font-size: 11px;
+      border: 1px solid #aaa;
+    }
+
+    .answer-select.invalid-select {
+      border: 1.5px solid red;
+    }
+
+    .yes-no    { background: #f0f8f0; }
+    .true-false { background: #fff0f0; }
+
+    /* ── Text areas ── */
+    .text-areas {
+      padding: 8px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .text-areas label {
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .text-areas textarea {
+      width: 100%;
+      height: 48px;
+      font-size: 11px;
+      border: 1px solid #bbb;
+      padding: 4px;
+      resize: vertical;
+    }
+
+    /* ── Buttons ── */
+    .btn-row {
+      text-align: center;
+      padding: 10px 14px 4px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn-submit {
+      background: #555;
+      color: #fff;
+      border: none;
+      padding: 6px 24px;
+      font-size: 12px;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+
+    .btn-clear {
+      background: #888;
+      color: #fff;
+      border: none;
+      padding: 6px 24px;
+      font-size: 12px;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+
+    .footer-links {
+      background: #444;
+      color: #fff;
+      text-align: center;
+      padding: 6px;
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    .footer-links span {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .footer-links a {
+      color: #cde;
+      text-decoration: none;
+      margin: 0 8px;
+      font-size: 11px;
+    }
+
+    .error-msg {
+      color: red;
+      font-size: 11px;
+      text-align: center;
+      padding: 4px 14px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+
+  <div class="form-title">Audit Form – Prerna</div>
+
+  <!-- Top Fields -->
+  <div class="top-fields">
+    <div class="field-row" id="box-staffEmail">
+      <label>Staff Email ID :</label>
+      <input id="staffEmail" type="email" placeholder="name@email.com">
+    </div>
+    <div class="field-row" id="box-reportingManager">
+      <label>RM Email :</label>
+      <input id="reportingManager" type="email" placeholder="rm@email.com">
+    </div>
+    <div class="field-row" id="box-callDuration">
+      <label>Call Duration :</label>
+      <input id="callDuration" placeholder="00:00">
+    </div>
+    <div class="field-row" id="box-userId">
+      <label>User ID :</label>
+      <input id="userId">
+    </div>
+    <div class="field-row" id="box-interactionId">
+      <label>Interaction ID :</label>
+      <input id="interactionId">
+    </div>
+    <div class="field-row">
+      <label>Quality Score :</label>
+      <input id="qualityScore" readonly placeholder="Auto">
+    </div>
+    <div class="field-row" id="box-interactionDate">
+      <label>Interaction Date :</label>
+      <input id="interactionDate" type="date">
+    </div>
+    <div class="field-row" id="box-evaluatorName">
+      <label>Evaluator Email :</label>
+      <input id="evaluatorName" type="email" placeholder="evaluator@email.com">
+    </div>
+  </div>
+
+  <div class="error-msg" id="errorMsg">⚠️ Please fill all required fields and answer all questions before submitting.</div>
+
+  <div class="section-divider"></div>
+
+  <!-- Questions Table -->
+  <table id="questionsTable">
+    <thead>
+      <tr>
+        <th style="width:90px">Parameters</th>
+        <th>Sub-Parameter</th>
+        <th style="width:60px;text-align:center">Points</th>
+        <th style="width:70px;text-align:center">Response</th>
+      </tr>
+    </thead>
+    <tbody id="questionBody"></tbody>
+  </table>
+
+  <div class="section-divider"></div>
+
+  <!-- Text Areas -->
+  <div class="text-areas">
+    <label>Areas of Improvement Identified :</label>
+    <textarea id="areaOfImprovement" placeholder="write something here..."></textarea>
+    <label>Key Observations (What went well?) :</label>
+    <textarea id="keyObservations" placeholder="write something here..."></textarea>
+  </div>
+
+  <!-- Buttons -->
+  <div class="btn-row">
+    <button class="btn-submit" onclick="submitData()">SUBMIT</button>
+    <button class="btn-clear" onclick="clearForm()">CLEAR</button>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-links">
+    <span>Other Form Redirection</span>
+    <a href="#">PrashBack</a>
+    <a href="#">Chat</a>
+    <a href="#">Inbound</a>
+    <a href="#">Outbound</a>
+  </div>
+
+</div>
+
+<script>
+// ── Question definitions ──────────────────────────────────────────────────
+const questions = [
+  { cat: "Opening",             sub: "Introduction & Branding in a Welcoming Tone",                                              id: "q1",  type: "yn", points: 5   },
+  { cat: "Soft Skills",         sub: "Demonstrated Active Listening and Acknowledged the Student's Query",                       id: "q2",  type: "yn", points: 5   },
+  { cat: "Soft Skills",         sub: "Validated the Student's Emotions and Demonstrated Empathy",                                id: "q3",  type: "yn", points: 10  },
+  { cat: "Soft Skills",         sub: "Maintained an Appropriate Rate of Speech and Friendly Tone",                               id: "q4",  type: "yn", points: 5   },
+  { cat: "Soft Skills",         sub: "Probed Effectively to Understand and Assist the Student",                                  id: "q5",  type: "yn", points: 10  },
+  { cat: "Soft Skills",         sub: "Effectively Established Rapport during the Call",                                          id: "q6",  type: "yn", points: 5   },
+  { cat: "Soft Skills",         sub: "Ensured Smooth and Uninterrupted Communication",                                           id: "q7",  type: "yn", points: 5   },
+  { cat: "Psycho education",    sub: "Provided Psycho education to the Student about the Issue and Made Appropriate Referrals",  id: "q8",  type: "yn", points: 7.5 },
+  { cat: "Psycho education",    sub: "Structured the Session and Set Clear Goals",                                               id: "q9",  type: "yn", points: 5   },
+  { cat: "Psycho education",    sub: "Demonstrated Cultural Humility",                                                           id: "q10", type: "yn", points: 5   },
+  { cat: "Psycho education",    sub: "Summarized the Suggestions towards the End of the Call",                                   id: "q11", type: "yn", points: 5   },
+  { cat: "Query Resolution",    sub: "Accurately Documented Interaction Details on NPF",                                         id: "q12", type: "yn", points: 5   },
+  { cat: "Query Resolution",    sub: "Selected the Correct Disposition on NPF",                                                  id: "q13", type: "yn", points: 5   },
+  { cat: "Closing",             sub: "Provided Reassurance and Informed About the Confidentiality Clause",                       id: "q14", type: "yn", points: 5   },
+  { cat: "Closing",             sub: "Ownership and Counselor Competency",                                                       id: "q15", type: "yn", points: 7.5 },
+  { cat: "Closing",             sub: "Followed Closing Script, Offering Further Assistance and Thanking the Student",            id: "q16", type: "yn", points: 5   },
+  { cat: "Closing",             sub: "Informed the Student about the Survey Effectively",                                        id: "q17", type: "yn", points: 5   },
+  { cat: "Critical to Quality", sub: "Incorrect Information Provided / Incomplete Information Provided",                         id: "t1",  type: "tf", points: 0   },
+  { cat: "Critical to Quality", sub: "Member did not provide appropriate suggestions as required?",                              id: "t2",  type: "tf", points: 0   },
+  { cat: "Zero Tolerance",      sub: "Routing lead to a wrong department",                                                       id: "t3",  type: "tf", points: 0   },
+  { cat: "Zero Tolerance",      sub: "Rude Behavior displayed",                                                                  id: "t4",  type: "tf", points: 0   },
+  { cat: "Zero Tolerance",      sub: "Inappropriate/Sarcastic/Negative TOV",                                                     id: "t5",  type: "tf", points: 0   },
+  { cat: "Zero Tolerance",      sub: "Argumentative / Abusive. (CE)",                                                            id: "t6",  type: "tf", points: 0   },
+];
+
+const totalPossible = questions.filter(q => q.type === "yn").reduce((s, q) => s + q.points, 0);
+
+// ── Build table ───────────────────────────────────────────────────────────
+const tbody = document.getElementById("questionBody");
+const catRowspanMap = {};
+questions.forEach(q => { catRowspanMap[q.cat] = (catRowspanMap[q.cat] || 0) + 1; });
+const catRendered = {};
+
+questions.forEach(q => {
+  const tr = document.createElement("tr");
+  tr.className = q.type === "tf" ? "true-false" : "yes-no";
+
+  if (!catRendered[q.cat]) {
+    const td = document.createElement("td");
+    td.className = "category-cell";
+    td.rowSpan = catRowspanMap[q.cat];
+    td.textContent = q.cat;
+    tr.appendChild(td);
+    catRendered[q.cat] = true;
+  }
+
+  const tdSub = document.createElement("td");
+  tdSub.textContent = q.sub;
+  tr.appendChild(tdSub);
+
+  const tdPts = document.createElement("td");
+  tdPts.className = "points-cell";
+  tdPts.textContent = q.type === "tf" ? "T/F" : q.points;
+  tr.appendChild(tdPts);
+
+  const tdAns = document.createElement("td");
+  tdAns.style.textAlign = "center";
+  const sel = document.createElement("select");
+  sel.id = q.id;
+  sel.className = "answer-select";
+  sel.addEventListener("change", calculateScore);
+
+  const opts = q.type === "yn"
+    ? [["", "Select"], ["Yes", "Yes"], ["No", "No"]]
+    : [["", "Select"], ["TRUE", "TRUE"], ["FALSE", "FALSE"]];
+
+  opts.forEach(([val, label]) => {
+    const opt = document.createElement("option");
+    opt.value = val;
+    opt.textContent = label;
+    sel.appendChild(opt);
+  });
+
+  tdAns.appendChild(sel);
+  tr.appendChild(tdAns);
+  tbody.appendChild(tr);
+});
+
+// ── Quality Score ─────────────────────────────────────────────────────────
+function calculateScore() {
+  const scoreField = document.getElementById("qualityScore");
+
+  for (let i = 1; i <= 6; i++) {
+    const el = document.getElementById("t" + i);
+    if (el && el.value === "TRUE") {
+      scoreField.value = "0%";
+      scoreField.style.color = "#cc0000";
+      scoreField.title = "Zero tolerance trigger";
+      return;
+    }
+  }
+
+  let earned = 0, answered = 0;
+  questions.filter(q => q.type === "yn").forEach(q => {
+    const el = document.getElementById(q.id);
+    if (el && el.value !== "") {
+      answered++;
+      if (el.value === "Yes") earned += q.points;
+    }
+  });
+
+  if (answered === 0) {
+    scoreField.value = "";
+    scoreField.style.color = "#222";
+    return;
+  }
+
+  const pct = ((earned / totalPossible) * 100).toFixed(1);
+  scoreField.value = pct + "%";
+  scoreField.title = earned + " / " + totalPossible + " points";
+  scoreField.style.color = pct >= 80 ? "#006600" : pct >= 60 ? "#cc8800" : "#cc0000";
+}
+
+// ── Validation ────────────────────────────────────────────────────────────
+function validateForm(data) {
+  let valid = true;
+
+  // Required text fields
+  const requiredFields = ["staffEmail","reportingManager","callDuration","userId","interactionId","interactionDate","evaluatorName"];
+  requiredFields.forEach(id => {
+    const box = document.getElementById("box-" + id);
+    const val = document.getElementById(id).value.trim();
+    if (!val) {
+      if (box) box.classList.add("invalid-box");
+      valid = false;
+    } else {
+      if (box) box.classList.remove("invalid-box");
+    }
+  });
+
+  // All dropdowns must be answered
+  for (let i = 1; i <= 17; i++) {
+    const el = document.getElementById("q" + i);
+    if (el && el.value === "") {
+      el.classList.add("invalid-select");
+      valid = false;
+    } else if (el) {
+      el.classList.remove("invalid-select");
+    }
+  }
+  for (let i = 1; i <= 6; i++) {
+    const el = document.getElementById("t" + i);
+    if (el && el.value === "") {
+      el.classList.add("invalid-select");
+      valid = false;
+    } else if (el) {
+      el.classList.remove("invalid-select");
+    }
+  }
+
+  const errMsg = document.getElementById("errorMsg");
+  errMsg.style.display = valid ? "none" : "block";
+  return valid;
+}
+
+// ── Submit ────────────────────────────────────────────────────────────────
+function submitData() {
+  const data = {
+    auditor: "",
+    empId: "",
+    duration: "",
+    score: "",
+    interactionDate:   document.getElementById("interactionDate").value,
+    callDuration:      document.getElementById("callDuration").value,
+    qualityScore:      document.getElementById("qualityScore").value,
+    staffEmail:        document.getElementById("staffEmail").value,
+    reportingManager:  document.getElementById("reportingManager").value,
+    userId:            document.getElementById("userId").value,
+    interactionId:     document.getElementById("interactionId").value,
+    evaluatorName:     document.getElementById("evaluatorName").value,
+    areaOfImprovement: document.getElementById("areaOfImprovement").value,
+    keyObservations:   document.getElementById("keyObservations").value,
+  };
+
+  for (let i = 1; i <= 17; i++) data["q" + i] = document.getElementById("q" + i)?.value || "";
+  for (let i = 1; i <= 6;  i++) data["t" + i] = document.getElementById("t" + i)?.value || "";
+
+  if (!validateForm(data)) return;
+
+  google.script.run
+    .withSuccessHandler(function(msg) {
+      alert(msg);
+      clearForm();
+    })
+    .withFailureHandler(err => alert("Error: " + err.message))
+    .submitForm(data);
+}
+
+// ── Clear ─────────────────────────────────────────────────────────────────
+function clearForm() {
+  ["staffEmail","reportingManager","callDuration","userId",
+   "interactionId","interactionDate","evaluatorName","areaOfImprovement","keyObservations"
+  ].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+    const box = document.getElementById("box-" + id);
+    if (box) box.classList.remove("invalid-box");
+  });
+
+  for (let i = 1; i <= 17; i++) {
+    const el = document.getElementById("q"+i);
+    if (el) { el.value = ""; el.classList.remove("invalid-select"); }
+  }
+  for (let i = 1; i <= 6; i++) {
+    const el = document.getElementById("t"+i);
+    if (el) { el.value = ""; el.classList.remove("invalid-select"); }
+  }
+
+  const scoreField = document.getElementById("qualityScore");
+  scoreField.value = "";
+  scoreField.style.color = "#222";
+  scoreField.title = "";
+  document.getElementById("errorMsg").style.display = "none";
+}
+</script>
+
+</body>
+</html>
